@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a capability for KOBEN.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        KOBEN stays small on purpose. New capability usually ships as a **new
+        package or example**, not as core API surface. Keep that in mind below.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What execution-protection gap are you hitting today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+      description: What would KOBEN do? Show the ideal API call if you can.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This keeps KOBEN lightweight (no dashboard, no heavy infra).
+          required: true

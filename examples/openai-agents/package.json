@@ -1,0 +1,14 @@
+{
+  "name": "@koben-examples/openai-agents",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guard an OpenAI Agents-style tool loop with KOBEN.",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@koben/core": "0.1.0",
+    "@koben/mcp": "0.1.0"
+  }
+}

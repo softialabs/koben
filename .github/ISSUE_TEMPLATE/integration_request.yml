@@ -1,0 +1,23 @@
+name: Integration request
+description: Ask for a KOBEN example for a specific AI agent / framework.
+labels: [integration-request]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Framework / tool
+      placeholder: 'e.g. LangGraph, Mastra, Vercel AI SDK'
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: How it executes
+      description: How does this tool run agent steps or call tools? A link to its docs helps.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Constraints, a sample loop, or a snippet you already tried.

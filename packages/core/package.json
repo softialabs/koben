@@ -1,0 +1,50 @@
+{
+  "name": "@koben/core",
+  "version": "0.1.0",
+  "description": "Lightweight AI execution protection — loop detection, cost guard, emergency stop, tracing.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "loop-detection",
+    "cost-guard",
+    "execution-protection",
+    "replay",
+    "observability",
+    "mcp",
+    "claude-code"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/koben-dev/koben.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/koben-dev/koben#readme",
+  "bugs": "https://github.com/koben-dev/koben/issues"
+}

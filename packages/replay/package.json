@@ -1,0 +1,51 @@
+{
+  "name": "@koben/replay",
+  "version": "0.1.0",
+  "description": "Record and replay KOBEN execution traces — JSONL audit logs for AI agents.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@koben/core": "0.1.0"
+  },
+  "keywords": [
+    "ai",
+    "agents",
+    "replay",
+    "audit-log",
+    "tracing",
+    "jsonl",
+    "koben"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/koben-dev/koben.git",
+    "directory": "packages/replay"
+  },
+  "homepage": "https://github.com/koben-dev/koben/tree/main/packages/replay#readme",
+  "bugs": "https://github.com/koben-dev/koben/issues"
+}

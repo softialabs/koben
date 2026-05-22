@@ -1,0 +1,13 @@
+{
+  "name": "@koben-examples/claude-code",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Protect a Claude Code-style agent loop with KOBEN.",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@koben/core": "0.1.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@koben-examples/replay",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Replay a recorded KOBEN run as a post-mortem timeline.",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@koben/core": "0.1.0",
+    "@koben/replay": "0.1.0"
+  }
+}

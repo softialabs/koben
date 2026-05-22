@@ -1,0 +1,13 @@
+{
+  "name": "@koben-examples/cursor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Use KOBEN in warn mode with a manual kill switch for Cursor agents.",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@koben/core": "0.1.0"
+  }
+}

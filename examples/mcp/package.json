@@ -1,0 +1,14 @@
+{
+  "name": "@koben-examples/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guard a Model Context Protocol toolset with KOBEN.",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@koben/core": "0.1.0",
+    "@koben/mcp": "0.1.0"
+  }
+}

@@ -1,0 +1,48 @@
+name: Release
+
+# Tag a release — `git tag v0.1.1 && git push --tags` — and KOBEN gates,
+# builds and publishes all three packages to npm with provenance.
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    name: publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # required for npm provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Gate — typecheck · test · build
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+
+      # core must publish first — replay and mcp depend on it.
+      - name: Publish @koben/core
+        run: npm publish -w @koben/core --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @koben/replay
+        run: npm publish -w @koben/replay --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish @koben/mcp
+        run: npm publish -w @koben/mcp --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

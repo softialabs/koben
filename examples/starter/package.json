@@ -1,0 +1,14 @@
+{
+  "name": "@koben-examples/starter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal KOBEN example — watch a runaway agent get stopped.",
+  "scripts": {
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@koben/core": "0.1.0",
+    "@koben/replay": "0.1.0"
+  }
+}

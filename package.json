@@ -1,0 +1,27 @@
+{
+  "name": "koben",
+  "version": "0.1.0",
+  "private": true,
+  "description": "KOBEN — a lightweight AI execution protection layer. Loop detection, cost guard, emergency stop, replay.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @koben/core && npm run build -w @koben/replay && npm run build -w @koben/mcp",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --import tsx --test packages/core/test/*.test.ts packages/replay/test/*.test.ts packages/mcp/test/*.test.ts",
+    "clean": "rm -rf packages/*/dist",
+    "example": "tsx examples/starter/src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

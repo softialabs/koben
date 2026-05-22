@@ -1,0 +1,36 @@
+name: Bug report
+description: Something in KOBEN does not behave as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping make KOBEN trustworthy. A 10-line repro is worth a thousand words.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options: ['@koben/core', '@koben/replay', '@koben/mcp', examples, not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did KOBEN do, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest snippet that shows the bug — ideally runnable.
+      render: ts
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: 'koben 0.1.0 · node 20.16'
+    validations:
+      required: true

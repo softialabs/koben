@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KOBEN — Stop runaway AI execution</title>
+<meta name="description" content="KOBEN is a lightweight AI execution protection layer — loop detection, cost guard, emergency stop and replay for AI agents. Zero dependencies. One line to enable." />
+<meta name="theme-color" content="#0a0e16" />
+<meta property="og:title" content="KOBEN — Stop runaway AI execution" />
+<meta property="og:description" content="A lightweight execution protection layer for AI agents. Loop detection, cost guard, emergency stop, replay. One line to enable." />
+<meta property="og:type" content="website" />
+<style>
+  :root {
+    --bg: #0a0e16; --panel: #0f1521; --panel-2: #131b2b;
+    --line: #1e2940; --text: #e6ecf7; --muted: #8595b4;
+    --green: #46e6a0; --cyan: #56b6ff; --amber: #f6c453; --red: #ff6b6b;
+    --mono: 'SF Mono', 'JetBrains Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace;
+    --sans: -apple-system, 'Segoe UI', Roboto, Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text); font-family: var(--sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, pre { font-family: var(--mono); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+       color: var(--muted); margin-bottom: 28px; }
+  h2::before { content: '# '; color: var(--green); }
+
+  /* ── top bar ── */
+  .bar { display: flex; align-items: center; justify-content: space-between;
+         padding: 18px 24px; max-width: 960px; margin: 0 auto; }
+  .brand { font-family: var(--mono); font-weight: 700; letter-spacing: 3px; font-size: 18px; }
+  .brand .dot { color: var(--green); }
+  .bar nav a { color: var(--muted); margin-left: 22px; font-size: 14px; }
+  .bar nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* ── hero ── */
+  .hero { padding: 70px 0 56px; border-top: none; text-align: center; }
+  .tag { display: inline-block; font-family: var(--mono); font-size: 12px;
+         color: var(--green); border: 1px solid var(--line); border-radius: 999px;
+         padding: 5px 14px; margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.1; letter-spacing: -1px;
+             font-weight: 800; }
+  .hero h1 .hl { color: var(--green); }
+  .hero p.sub { color: var(--muted); font-size: 18px; max-width: 620px;
+                margin: 18px auto 0; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+  .btn { font-family: var(--mono); font-size: 14px; padding: 11px 20px; border-radius: 9px;
+         border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+         cursor: pointer; transition: border-color .15s, transform .1s; display: inline-flex;
+         align-items: center; gap: 9px; }
+  .btn:hover { border-color: var(--green); text-decoration: none; transform: translateY(-1px); }
+  .btn.primary { background: var(--green); color: #062b1c; border-color: var(--green); font-weight: 700; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn .k { color: var(--muted); }
+  .btn.primary .k { color: #0a4a32; }
+  .trust { margin-top: 26px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .trust span { margin: 0 8px; }
+  .trust b { color: var(--text); font-weight: 600; }
+
+  /* ── terminal window ── */
+  .term { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+          overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.5); text-align: left; }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px;
+              background: var(--panel-2); border-bottom: 1px solid var(--line); }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .term-bar .t { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term pre { padding: 18px 20px; font-size: 13px; line-height: 1.65; overflow-x: auto; }
+  .hero .term { margin-top: 40px; }
+  .c-key { color: var(--cyan); } .c-str { color: var(--green); }
+  .c-com { color: var(--muted); } .c-fn { color: var(--amber); }
+  .c-red { color: var(--red); } .c-grn { color: var(--green); }
+  .c-dim { color: var(--muted); }
+
+  /* ── gif placeholder ── */
+  .gif { margin-top: 16px; border: 1px dashed var(--line); border-radius: 12px;
+         background: repeating-linear-gradient(45deg, var(--panel) 0 12px, var(--panel-2) 12px 24px);
+         display: flex; align-items: center; justify-content: center; min-height: 120px;
+         font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* ── grids ── */
+  .grid { display: grid; gap: 14px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 720px) { .g3, .g2 { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 11px;
+          padding: 18px; }
+  .card h3 { font-size: 15px; margin-bottom: 6px; }
+  .card h3 .ic { color: var(--green); font-family: var(--mono); margin-right: 7px; }
+  .card p { color: var(--muted); font-size: 14px; }
+  .card code { color: var(--cyan); font-size: 12.5px; }
+
+  /* ── before / after ── */
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .ba { grid-template-columns: 1fr; } }
+  .ba .label { font-family: var(--mono); font-size: 12px; padding: 7px 14px;
+               border-bottom: 1px solid var(--line); }
+  .ba .before .label { color: var(--red); }
+  .ba .after .label { color: var(--green); }
+
+  /* ── quote ── */
+  .quote { text-align: center; font-size: 19px; color: var(--text); max-width: 700px;
+           margin: 0 auto; }
+  .quote b { color: var(--green); }
+
+  /* ── footer ── */
+  footer { border-top: 1px solid var(--line); padding: 34px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+                 color: var(--muted); font-size: 13px; font-family: var(--mono); }
+  footer a { color: var(--muted); margin-right: 18px; }
+  .copied { color: var(--green); }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="brand">KOBEN<span class="dot">.</span></div>
+  <nav>
+    <a href="#why">Why</a>
+    <a href="#features">Features</a>
+    <a href="#how">How</a>
+    <a href="https://github.com/koben-dev/koben">GitHub</a>
+  </nav>
+</div>
+
+<!-- ── hero ── -->
+<header class="hero wrap">
+  <span class="tag">MIT · zero dependencies · TypeScript</span>
+  <h1>Stop <span class="hl">runaway</span><br />AI execution.</h1>
+  <p class="sub">
+    KOBEN is a lightweight execution protection layer for AI agents —
+    loop detection, cost guard, emergency stop and replay. One line to enable.
+  </p>
+  <div class="cta">
+    <button class="btn primary" data-copy="npm install @koben/core">
+      <span class="k">$</span> npm install @koben/core
+    </button>
+    <a class="btn" href="https://github.com/koben-dev/koben">★ GitHub</a>
+    <a class="btn" href="https://www.npmjs.com/package/@koben/core">npm</a>
+  </div>
+  <p class="trust">
+    <span><b>0</b> runtime deps</span>·
+    <span>installs in <b>seconds</b></span>·
+    <span><b>in-process</b>, no telemetry</span>·
+    <span>Node <b>≥ 20</b></span>
+  </p>
+
+  <div class="term">
+    <div class="term-bar">
+      <i style="background:#ff6b6b"></i><i style="background:#f6c453"></i><i style="background:#46e6a0"></i>
+      <span class="t">agent.ts</span>
+    </div>
+<pre><span class="c-key">import</span> { koben } <span class="c-key">from</span> <span class="c-str">'@koben/core'</span>
+
+koben.<span class="c-fn">enable</span>()  <span class="c-com">// loop detection · cost guard · stop · trace · replay</span>
+
+<span class="c-com">// wrap any agent action — KOBEN does the rest</span>
+<span class="c-key">const</span> out = <span class="c-key">await</span> koben.<span class="c-fn">guard</span>(<span class="c-str">'tool:search'</span>, () => <span class="c-fn">search</span>(q), { cost: <span class="c-grn">1200</span> })</pre>
+  </div>
+</header>
+
+<!-- ── why ── -->
+<section id="why" class="wrap">
+  <h2>Why KOBEN exists</h2>
+  <p style="color:var(--muted); margin-bottom:24px; max-width:680px">
+    AI agents stopped being text generators. They call APIs, run workflows,
+    spend tokens, recurse. When one goes wrong it does not crash — it
+    <em>loops</em>, quietly, expensively, until something runs out.
+  </p>
+  <div class="grid g3">
+    <div class="card">
+      <h3><span class="ic">01</span>Loops burn money</h3>
+      <p>An agent that retries forever doesn't error — it spends. KOBEN detects
+         repetition <em>and</em> <code>A→B→A→B</code> cycles.</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">02</span>No visibility</h3>
+      <p>When an agent misbehaves you have no trace. KOBEN records a replayable
+         timeline of every step.</p>
+    </div>
+    <div class="card">
+      <h3><span class="ic">03</span>No off switch</h3>
+      <p>KOBEN gives you <code>koben.stop()</code> — and an automatic one when a
+         budget or guard trips.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── before / after ── -->
+<section class="wrap">
+  <h2>Before / after</h2>
+  <div class="ba">
+    <div class="term before">
+      <div class="label">// 🔥 before — runs until the token budget dies</div>
+<pre><span class="c-key">while</span> (!done) {
+  <span class="c-key">const</span> out = <span class="c-key">await</span> model.<span class="c-fn">run</span>(prompt)
+  done = out.done
+}</pre>
+    </div>
+    <div class="term after">
+      <div class="label">// ✓ after — protected by one wrapper</div>
+<pre><span class="c-key">while</span> (!done) {
+  <span class="c-key">await</span> koben.<span class="c-fn">guard</span>(<span class="c-str">'agent:step'</span>, <span class="c-key">async</span> () => {
+    <span class="c-key">const</span> out = <span class="c-key">await</span> model.<span class="c-fn">run</span>(prompt)
+    koben.<span class="c-fn">cost</span>(out.usage.totalTokens)
+    done = out.done
+  })
+}</pre>
+    </div>
+  </div>
+  <div class="gif">[ GIF — examples/starter: a runaway agent caught and stopped in real time ]</div>
+</section>
+
+<!-- ── features ── -->
+<section id="features" class="wrap">
+  <h2>What you get</h2>
+  <div class="grid g3">
+    <div class="card"><h3><span class="ic">↻</span>Loop detection</h3><p>Repetition and short cycles, caught in a sliding window.</p></div>
+    <div class="card"><h3><span class="ic">$</span>Cost guard</h3><p>Halts before the token budget is gone, not after.</p></div>
+    <div class="card"><h3><span class="ic">#</span>Step budget</h3><p>A hard ceiling on steps per session.</p></div>
+    <div class="card"><h3><span class="ic">■</span>Emergency stop</h3><p><code>koben.stop()</code> — every later step fails fast.</p></div>
+    <div class="card"><h3><span class="ic">⌖</span>Execution tracing</h3><p>A nested span tree of everything the agent did.</p></div>
+    <div class="card"><h3><span class="ic">▣</span>Replay &amp; audit</h3><p>A JSONL timeline you can reload and post-mortem.</p></div>
+  </div>
+</section>
+
+<!-- ── how it works ── -->
+<section id="how" class="wrap">
+  <h2>How it works</h2>
+  <div class="term">
+    <div class="term-bar">
+      <i style="background:#ff6b6b"></i><i style="background:#f6c453"></i><i style="background:#46e6a0"></i>
+      <span class="t">event-timeline</span>
+    </div>
+<pre>      koben.<span class="c-fn">guard</span>(...)
+            │  emits immutable events
+            ▼
+   ┌───────────────────────────┐
+   │   one session timeline    │   step.start · cost · guard.trip · stop …
+   └───────────────────────────┘
+            │            │            │
+            ▼            ▼            ▼
+       <span class="c-grn">guards</span>        <span class="c-grn">trace</span>        <span class="c-grn">replay</span>
+   (loop · cost)   (span tree)   (JSONL audit)
+
+   <span class="c-dim">No magic. One event log. Everything else is just a reader.</span></pre>
+  </div>
+  <p style="color:var(--muted); margin-top:16px; font-size:14px">
+    Full design in
+    <a href="https://github.com/koben-dev/koben/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a>.
+  </p>
+</section>
+
+<!-- ── install / quickstart ── -->
+<section class="wrap">
+  <h2>Install</h2>
+  <div class="grid g3" style="margin-bottom:22px">
+    <button class="btn" data-copy="npm install @koben/core"><span class="k">$</span> npm i @koben/core</button>
+    <button class="btn" data-copy="npm install @koben/replay"><span class="k">$</span> npm i @koben/replay</button>
+    <button class="btn" data-copy="npm install @koben/mcp"><span class="k">$</span> npm i @koben/mcp</button>
+  </div>
+  <div class="term">
+    <div class="term-bar">
+      <i style="background:#ff6b6b"></i><i style="background:#f6c453"></i><i style="background:#46e6a0"></i>
+      <span class="t">quickstart.ts</span>
+    </div>
+<pre><span class="c-key">import</span> { koben, isKobenStop } <span class="c-key">from</span> <span class="c-str">'@koben/core'</span>
+
+koben.<span class="c-fn">enable</span>({ maxRepeats: <span class="c-grn">10</span>, maxCost: <span class="c-grn">100_000</span> })
+
+<span class="c-key">try</span> {
+  <span class="c-key">while</span> (!done) {
+    <span class="c-key">await</span> koben.<span class="c-fn">guard</span>(<span class="c-str">'agent:step'</span>, <span class="c-key">async</span> () => {
+      <span class="c-key">const</span> out = <span class="c-key">await</span> model.<span class="c-fn">run</span>(prompt)
+      koben.<span class="c-fn">cost</span>(out.usage.totalTokens)
+    })
+  }
+} <span class="c-key">catch</span> (err) {
+  <span class="c-key">if</span> (<span class="c-fn">isKobenStop</span>(err)) console.<span class="c-fn">warn</span>(<span class="c-str">'KOBEN halted a runaway agent:'</span>, err.reason)
+  <span class="c-key">else</span> <span class="c-key">throw</span> err
+}
+
+console.<span class="c-fn">log</span>(koben.<span class="c-fn">report</span>())   <span class="c-com">// steps, cost, trips, status</span></pre>
+  </div>
+  <div class="gif" style="margin-top:14px">[ GIF — examples/replay: reloading a recorded run and walking the timeline ]</div>
+</section>
+
+<!-- ── positioning ── -->
+<section class="wrap">
+  <p class="quote">
+    Stripe for AI execution protection. Sentry for AI agents.
+    Cloudflare for AI operational safety. <b>Lightweight. Simple. Invisible.</b>
+  </p>
+  <div class="cta" style="margin-top:32px">
+    <a class="btn primary" href="https://github.com/koben-dev/koben">★ Star on GitHub</a>
+    <a class="btn" href="https://www.npmjs.com/package/@koben/core">View on npm</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="https://github.com/koben-dev/koben">GitHub</a>
+      <a href="https://www.npmjs.com/package/@koben/core">npm</a>
+      <a href="https://github.com/koben-dev/koben/tree/main/docs">Docs</a>
+      <a href="https://github.com/koben-dev/koben/tree/main/examples">Examples</a>
+    </div>
+    <div>KOBEN · MIT License</div>
+  </div>
+</footer>
+
+<script>
+  // click-to-copy on any [data-copy] button — the only JS on the page.
+  for (const el of document.querySelectorAll('[data-copy]')) {
+    el.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(el.dataset.copy)
+        const original = el.innerHTML
+        el.innerHTML = '<span class="copied">✓ copied</span>'
+        setTimeout(() => { el.innerHTML = original }, 1400)
+      } catch { /* clipboard blocked — no-op */ }
+    })
+  }
+</script>
+</body>
+</html>
