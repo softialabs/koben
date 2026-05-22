@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="277" viewBox="0 0 708 277" font-family="ui-monospace,'JetBrains Mono','Cascadia Code',Menlo,Consolas,monospace">
+<style>
+  .t{font-size:14px}
+  .cmd{fill:#46e6a0}.out{fill:#e6ecf7}.ok{fill:#f6c453;font-weight:700}.warn{fill:#f6c453}
+  .l0{animation:r0 5.86s infinite}@keyframes r0{0%,0.00%{opacity:0}0%,95%{opacity:1}100%{opacity:0}}.l1{animation:r1 5.86s infinite}@keyframes r1{0%,5.40%{opacity:0}5.8%,95%{opacity:1}100%{opacity:0}}.l2{animation:r2 5.86s infinite}@keyframes r2{0%,11.20%{opacity:0}11.6%,95%{opacity:1}100%{opacity:0}}.l3{animation:r3 5.86s infinite}@keyframes r3{0%,17.01%{opacity:0}17.41%,95%{opacity:1}100%{opacity:0}}.l4{animation:r4 5.86s infinite}@keyframes r4{0%,22.81%{opacity:0}23.21%,95%{opacity:1}100%{opacity:0}}.l5{animation:r5 5.86s infinite}@keyframes r5{0%,28.61%{opacity:0}29.01%,95%{opacity:1}100%{opacity:0}}.l6{animation:r6 5.86s infinite}@keyframes r6{0%,34.41%{opacity:0}34.81%,95%{opacity:1}100%{opacity:0}}.l7{animation:r7 5.86s infinite}@keyframes r7{0%,40.21%{opacity:0}40.61%,95%{opacity:1}100%{opacity:0}}.l8{animation:r8 5.86s infinite}@keyframes r8{0%,46.02%{opacity:0}46.42%,95%{opacity:1}100%{opacity:0}}
+</style>
+  <rect width="708" height="277" rx="11" fill="#0f1521"/>
+  <rect width="708" height="34" rx="11" fill="#131b2b"/>
+  <rect y="23" width="708" height="11" fill="#131b2b"/>
+  <circle cx="21" cy="17" r="6" fill="#ff6b6b"/>
+  <circle cx="41" cy="17" r="6" fill="#f6c453"/>
+  <circle cx="61" cy="17" r="6" fill="#46e6a0"/>
+  <text x="354" y="22" text-anchor="middle" font-size="12" fill="#8595b4">koben · emergency stop</text>
+  <text x="22" y="66" class="t cmd l0">$ npm run start -w @koben-examples/cursor</text>
+  <text x="22" y="89" class="t out l1"> </text>
+  <text x="22" y="112" class="t warn l2">⚠️  guard warning #1 — step "agent:iterate" repeated 6× within the last 6 steps</text>
+  <text x="22" y="135" class="t warn l3">⚠️  guard warning #2 — step "agent:iterate" repeated 7× within the last 7 steps</text>
+  <text x="22" y="158" class="t warn l4">⚠️  guard warning #3 — step "agent:iterate" repeated 8× within the last 8 steps</text>
+  <text x="22" y="181" class="t ok l5">🛑 execution halted by the KOBEN kill switch</text>
+  <text x="22" y="204" class="t out l6"> </text>
+  <text x="22" y="227" class="t out l7">steps 8 · cost 4900 · status stopped</text>
+  <text x="22" y="250" class="t out l8">warnings observed: 3</text>
+</svg>

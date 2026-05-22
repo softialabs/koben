@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="733" height="668" viewBox="0 0 733 668" font-family="ui-monospace,'JetBrains Mono','Cascadia Code',Menlo,Consolas,monospace">
+<style>
+  .t{font-size:14px}
+  .cmd{fill:#46e6a0}.out{fill:#e6ecf7}.ok{fill:#f6c453;font-weight:700}.warn{fill:#f6c453}
+  .l0{animation:r0 11.64s infinite}@keyframes r0{0%,0.00%{opacity:0}0%,95%{opacity:1}100%{opacity:0}}.l1{animation:r1 11.64s infinite}@keyframes r1{0%,2.52%{opacity:0}2.92%,95%{opacity:1}100%{opacity:0}}.l2{animation:r2 11.64s infinite}@keyframes r2{0%,5.44%{opacity:0}5.84%,95%{opacity:1}100%{opacity:0}}.l3{animation:r3 11.64s infinite}@keyframes r3{0%,8.36%{opacity:0}8.76%,95%{opacity:1}100%{opacity:0}}.l4{animation:r4 11.64s infinite}@keyframes r4{0%,11.28%{opacity:0}11.68%,95%{opacity:1}100%{opacity:0}}.l5{animation:r5 11.64s infinite}@keyframes r5{0%,14.20%{opacity:0}14.6%,95%{opacity:1}100%{opacity:0}}.l6{animation:r6 11.64s infinite}@keyframes r6{0%,17.13%{opacity:0}17.53%,95%{opacity:1}100%{opacity:0}}.l7{animation:r7 11.64s infinite}@keyframes r7{0%,20.05%{opacity:0}20.45%,95%{opacity:1}100%{opacity:0}}.l8{animation:r8 11.64s infinite}@keyframes r8{0%,22.97%{opacity:0}23.37%,95%{opacity:1}100%{opacity:0}}.l9{animation:r9 11.64s infinite}@keyframes r9{0%,25.89%{opacity:0}26.29%,95%{opacity:1}100%{opacity:0}}.l10{animation:r10 11.64s infinite}@keyframes r10{0%,28.81%{opacity:0}29.21%,95%{opacity:1}100%{opacity:0}}.l11{animation:r11 11.64s infinite}@keyframes r11{0%,31.73%{opacity:0}32.13%,95%{opacity:1}100%{opacity:0}}.l12{animation:r12 11.64s infinite}@keyframes r12{0%,34.65%{opacity:0}35.05%,95%{opacity:1}100%{opacity:0}}.l13{animation:r13 11.64s infinite}@keyframes r13{0%,37.57%{opacity:0}37.97%,95%{opacity:1}100%{opacity:0}}.l14{animation:r14 11.64s infinite}@keyframes r14{0%,40.49%{opacity:0}40.89%,95%{opacity:1}100%{opacity:0}}.l15{animation:r15 11.64s infinite}@keyframes r15{0%,43.41%{opacity:0}43.81%,95%{opacity:1}100%{opacity:0}}.l16{animation:r16 11.64s infinite}@keyframes r16{0%,46.34%{opacity:0}46.74%,95%{opacity:1}100%{opacity:0}}.l17{animation:r17 11.64s infinite}@keyframes r17{0%,49.26%{opacity:0}49.66%,95%{opacity:1}100%{opacity:0}}.l18{animation:r18 11.64s infinite}@keyframes r18{0%,52.18%{opacity:0}52.58%,95%{opacity:1}100%{opacity:0}}.l19{animation:r19 11.64s infinite}@keyframes r19{0%,55.10%{opacity:0}55.5%,95%{opacity:1}100%{opacity:0}}.l20{animation:r20 11.64s infinite}@keyframes r20{0%,58.02%{opacity:0}58.42%,95%{opacity:1}100%{opacity:0}}.l21{animation:r21 11.64s infinite}@keyframes r21{0%,60.94%{opacity:0}61.34%,95%{opacity:1}100%{opacity:0}}.l22{animation:r22 11.64s infinite}@keyframes r22{0%,63.86%{opacity:0}64.26%,95%{opacity:1}100%{opacity:0}}.l23{animation:r23 11.64s infinite}@keyframes r23{0%,66.78%{opacity:0}67.18%,95%{opacity:1}100%{opacity:0}}.l24{animation:r24 11.64s infinite}@keyframes r24{0%,69.70%{opacity:0}70.1%,95%{opacity:1}100%{opacity:0}}.l25{animation:r25 11.64s infinite}@keyframes r25{0%,72.62%{opacity:0}73.02%,95%{opacity:1}100%{opacity:0}}
+</style>
+  <rect width="733" height="668" rx="11" fill="#0f1521"/>
+  <rect width="733" height="34" rx="11" fill="#131b2b"/>
+  <rect y="23" width="733" height="11" fill="#131b2b"/>
+  <circle cx="21" cy="17" r="6" fill="#ff6b6b"/>
+  <circle cx="41" cy="17" r="6" fill="#f6c453"/>
+  <circle cx="61" cy="17" r="6" fill="#46e6a0"/>
+  <text x="366.5" y="22" text-anchor="middle" font-size="12" fill="#8595b4">koben · replay timeline</text>
+  <text x="22" y="66" class="t cmd l0">$ npm run start -w @koben-examples/replay</text>
+  <text x="22" y="89" class="t out l1"> </text>
+  <text x="22" y="112" class="t out l2">recorded → /tmp/agent-run.koben.jsonl</text>
+  <text x="22" y="135" class="t out l3"> </text>
+  <text x="22" y="158" class="t out l4">replay timeline — 18 events</text>
+  <text x="22" y="181" class="t out l5">  +   0ms  session.start</text>
+  <text x="22" y="204" class="t out l6">  +   1ms  step.start tool:db-query</text>
+  <text x="22" y="227" class="t out l7">  +  10ms  cost +1500</text>
+  <text x="22" y="250" class="t out l8">  +  10ms  step.end tool:db-query</text>
+  <text x="22" y="273" class="t out l9">  +  10ms  step.start tool:db-query</text>
+  <text x="22" y="296" class="t out l10">  +  19ms  cost +1500</text>
+  <text x="22" y="319" class="t out l11">  +  19ms  step.end tool:db-query</text>
+  <text x="22" y="342" class="t out l12">  +  19ms  step.start tool:db-query</text>
+  <text x="22" y="365" class="t out l13">  +  27ms  cost +1500</text>
+  <text x="22" y="388" class="t out l14">  +  28ms  step.end tool:db-query</text>
+  <text x="22" y="411" class="t out l15">  +  28ms  step.start tool:db-query</text>
+  <text x="22" y="434" class="t out l16">  +  36ms  cost +1500</text>
+  <text x="22" y="457" class="t out l17">  +  36ms  step.end tool:db-query</text>
+  <text x="22" y="480" class="t out l18">  +  36ms  step.start tool:db-query</text>
+  <text x="22" y="503" class="t out l19">  +  44ms  cost +1500</text>
+  <text x="22" y="526" class="t out l20">  +  44ms  step.end tool:db-query</text>
+  <text x="22" y="549" class="t warn l21">  +  44ms  ⚠ guard.trip — step "tool:db-query" repeated 6× within the last 6 steps</text>
+  <text x="22" y="572" class="t out l22">  +  44ms  stop</text>
+  <text x="22" y="595" class="t out l23"> </text>
+  <text x="22" y="618" class="t ok l24">🛡️  the run was halted — step "tool:db-query" repeated 6× within the last 6 steps</text>
+  <text x="22" y="641" class="t out l25">summary · steps 5 · cost 7500 · status stopped</text>
+</svg>

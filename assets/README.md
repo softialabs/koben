@@ -1,29 +1,36 @@
 # KOBEN — demo assets
 
-The README and the landing page reference short GIFs. They are produced
-**deterministically** from [VHS](https://github.com/charmbracelet/vhs) tape
-scripts in this folder, so a demo can never drift from working code.
+KOBEN's demos are **animated SVGs**, generated deterministically from real
+example runs. SVG was chosen over GIF on purpose: a few KB each, sharp at any
+size, no binary encoder, and rendered natively by GitHub and the landing page.
 
-## Record the GIFs
+## Regenerate the demos
 
 ```bash
-# one-time: install VHS (https://github.com/charmbracelet/vhs)
-brew install vhs            # or: go install github.com/charmbracelet/vhs@latest
-
-# from the repo root — build first so the examples run fast
-npm install && npm run build
-
-vhs assets/demo-starter.tape   # → assets/demo-starter.gif
-vhs assets/demo-replay.tape    # → assets/demo-replay.gif
+npm run demos
 ```
 
-## Expected assets
+This builds the packages, runs all five example demos for real, and writes
+`site/assets/demo-*.svg` from their actual output — so a demo can never drift
+from working code. The generator is `scripts/gen-demos.mjs`.
 
-| File | Used by | Shows |
-|------|---------|-------|
-| `demo-starter.gif` | README, landing hero | A runaway agent caught and stopped |
-| `demo-replay.gif` | landing quickstart | Reloading a recorded run, walking the timeline |
+| File (`site/assets/`) | Example | Shows |
+|-----------------------|---------|-------|
+| `demo-loop-detection.svg` | `starter` | A runaway agent caught and stopped |
+| `demo-cost-prevention.svg` | `openai-agents` | A run halted on its token budget |
+| `demo-emergency-stop.svg` | `cursor` | Warn mode + a custom kill switch |
+| `demo-replay-timeline.svg` | `replay` | A recorded run walked event by event |
+| `demo-mcp-guard.svg` | `mcp` | An MCP toolset guarded by one wrapper |
 
-Keep each GIF **under ~20 seconds** and **under ~2 MB** — they must load fast
-on GitHub and on `koben.dev`. The whole point of KOBEN is speed and clarity;
-the demo should feel the same.
+## Optional — true GIFs
+
+If you specifically need `.gif` (some platforms don't animate SVG), the
+[VHS](https://github.com/charmbracelet/vhs) tapes here record them:
+
+```bash
+vhs assets/demo-starter.tape    # → assets/demo-starter.gif
+vhs assets/demo-replay.tape     # → assets/demo-replay.gif
+```
+
+Keep any GIF under ~20s and ~2 MB — KOBEN is about speed and clarity; the demo
+should feel the same.

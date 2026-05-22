@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="346" viewBox="0 0 800 346" font-family="ui-monospace,'JetBrains Mono','Cascadia Code',Menlo,Consolas,monospace">
+<style>
+  .t{font-size:14px}
+  .cmd{fill:#46e6a0}.out{fill:#e6ecf7}.ok{fill:#f6c453;font-weight:700}.warn{fill:#f6c453}
+  .l0{animation:r0 6.88s infinite}@keyframes r0{0%,0.00%{opacity:0}0%,95%{opacity:1}100%{opacity:0}}.l1{animation:r1 6.88s infinite}@keyframes r1{0%,4.54%{opacity:0}4.94%,95%{opacity:1}100%{opacity:0}}.l2{animation:r2 6.88s infinite}@keyframes r2{0%,9.48%{opacity:0}9.88%,95%{opacity:1}100%{opacity:0}}.l3{animation:r3 6.88s infinite}@keyframes r3{0%,14.43%{opacity:0}14.83%,95%{opacity:1}100%{opacity:0}}.l4{animation:r4 6.88s infinite}@keyframes r4{0%,19.37%{opacity:0}19.77%,95%{opacity:1}100%{opacity:0}}.l5{animation:r5 6.88s infinite}@keyframes r5{0%,24.31%{opacity:0}24.71%,95%{opacity:1}100%{opacity:0}}.l6{animation:r6 6.88s infinite}@keyframes r6{0%,29.25%{opacity:0}29.65%,95%{opacity:1}100%{opacity:0}}.l7{animation:r7 6.88s infinite}@keyframes r7{0%,34.19%{opacity:0}34.59%,95%{opacity:1}100%{opacity:0}}.l8{animation:r8 6.88s infinite}@keyframes r8{0%,39.13%{opacity:0}39.53%,95%{opacity:1}100%{opacity:0}}.l9{animation:r9 6.88s infinite}@keyframes r9{0%,44.08%{opacity:0}44.48%,95%{opacity:1}100%{opacity:0}}.l10{animation:r10 6.88s infinite}@keyframes r10{0%,49.02%{opacity:0}49.42%,95%{opacity:1}100%{opacity:0}}.l11{animation:r11 6.88s infinite}@keyframes r11{0%,53.96%{opacity:0}54.36%,95%{opacity:1}100%{opacity:0}}
+</style>
+  <rect width="800" height="346" rx="11" fill="#0f1521"/>
+  <rect width="800" height="34" rx="11" fill="#131b2b"/>
+  <rect y="23" width="800" height="11" fill="#131b2b"/>
+  <circle cx="21" cy="17" r="6" fill="#ff6b6b"/>
+  <circle cx="41" cy="17" r="6" fill="#f6c453"/>
+  <circle cx="61" cy="17" r="6" fill="#46e6a0"/>
+  <text x="400" y="22" text-anchor="middle" font-size="12" fill="#8595b4">koben · loop detection</text>
+  <text x="22" y="66" class="t cmd l0">$ npm run start -w @koben-examples/starter</text>
+  <text x="22" y="89" class="t out l1"> </text>
+  <text x="22" y="112" class="t ok l2">🛡️  KOBEN halted the agent — step "tool:fetch-weather" repeated 8× within the last 8 steps</text>
+  <text x="22" y="135" class="t out l3"> </text>
+  <text x="22" y="158" class="t out l4">session report</text>
+  <text x="22" y="181" class="t out l5">  steps       : 7</text>
+  <text x="22" y="204" class="t out l6">  cost        : 6300</text>
+  <text x="22" y="227" class="t out l7">  status      : stopped</text>
+  <text x="22" y="250" class="t out l8">  guard trips : loop.repeat</text>
+  <text x="22" y="273" class="t out l9"> </text>
+  <text x="22" y="296" class="t out l10">replay — 24 events recorded</text>
+  <text x="22" y="319" class="t out l11">  first trip: step "tool:fetch-weather" repeated 8× within the last 8 steps</text>
+</svg>

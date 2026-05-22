@@ -7,6 +7,16 @@ All notable changes to KOBEN are documented here. The format follows
 
 ### Added
 
+- Validation & distribution pass (Phase 3):
+  - Repository git-initialised with a clean, infrastructure-grade history.
+  - Five animated-SVG demos generated from real example runs
+    (`npm run demos`, `scripts/gen-demos.mjs`) — embedded in the README and
+    landing page; deterministic, dependency-free, GitHub-native.
+  - `Pages` workflow — auto-publishes the landing page to GitHub Pages.
+  - `docs/PUBLISH.md` — the go-public runbook (GitHub, topics, Pages, npm).
+  - `docs/LAUNCH.md` — public-validation kit (pitch, checklist, sharing copy).
+  - Validation-feedback issue template.
+
 - Distribution & developer-experience pass (Phase 2):
   - GitHub Actions — `CI` (typecheck · test · build · run every example, on
     Node 20 & 22) and `Release` (gated npm publish with provenance on `v*` tags).

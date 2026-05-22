@@ -78,11 +78,11 @@
   .c-red { color: var(--red); } .c-grn { color: var(--green); }
   .c-dim { color: var(--muted); }
 
-  /* ── gif placeholder ── */
-  .gif { margin-top: 16px; border: 1px dashed var(--line); border-radius: 12px;
-         background: repeating-linear-gradient(45deg, var(--panel) 0 12px, var(--panel-2) 12px 24px);
-         display: flex; align-items: center; justify-content: center; min-height: 120px;
-         font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; }
+  /* ── demo (animated SVG, generated from real example runs) ── */
+  .demo { margin-top: 16px; width: 100%; display: block;
+          border: 1px solid var(--line); border-radius: 12px;
+          box-shadow: 0 18px 44px rgba(0,0,0,.4); }
+  .demo-cap { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
   /* ── grids ── */
   .grid { display: grid; gap: 14px; }
@@ -214,7 +214,9 @@ koben.<span class="c-fn">enable</span>()  <span class="c-com">// loop detection 
 }</pre>
     </div>
   </div>
-  <div class="gif">[ GIF — examples/starter: a runaway agent caught and stopped in real time ]</div>
+  <img class="demo" src="assets/demo-loop-detection.svg"
+       alt="KOBEN detects a runaway loop and stops the agent" />
+  <p class="demo-cap">↑ real output of <code>examples/starter</code> — a runaway agent, caught and stopped.</p>
 </section>
 
 <!-- ── features ── -->
@@ -288,7 +290,9 @@ koben.<span class="c-fn">enable</span>({ maxRepeats: <span class="c-grn">10</spa
 
 console.<span class="c-fn">log</span>(koben.<span class="c-fn">report</span>())   <span class="c-com">// steps, cost, trips, status</span></pre>
   </div>
-  <div class="gif" style="margin-top:14px">[ GIF — examples/replay: reloading a recorded run and walking the timeline ]</div>
+  <img class="demo" src="assets/demo-replay-timeline.svg"
+       alt="A recorded KOBEN run replayed as a timeline" />
+  <p class="demo-cap">↑ real output of <code>examples/replay</code> — a recorded run, walked event by event.</p>
 </section>
 
 <!-- ── positioning ── -->

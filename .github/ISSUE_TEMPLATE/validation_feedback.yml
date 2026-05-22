@@ -1,0 +1,50 @@
+name: Validation feedback
+description: Tried KOBEN? Tell us how it landed — this is how Phase 3 succeeds.
+labels: [validation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        KOBEN is pre-1.0 and gathering real developer reactions. Honest,
+        specific feedback — including "I didn't get it" — is the most useful
+        thing you can give the project. Thank you.
+  - type: dropdown
+    id: tried
+    attributes:
+      label: How far did you get?
+      options:
+        - Read the README only
+        - Installed @koben/core
+        - Ran the examples
+        - Used it on a real agent
+    validations:
+      required: true
+  - type: textarea
+    id: understood
+    attributes:
+      label: Did the problem land?
+      description: Before reading the solution — was it clear *why* KOBEN exists?
+    validations:
+      required: true
+  - type: textarea
+    id: speed
+    attributes:
+      label: Time to first value
+      description: Roughly how long from install to "ah, I see what it does"? What slowed you down?
+  - type: textarea
+    id: replay
+    attributes:
+      label: Did replay make sense?
+      description: Could you read a recorded run after the fact? Anything confusing?
+  - type: textarea
+    id: missing
+    attributes:
+      label: What did you expect that wasn't there?
+      description: Be blunt. A missing thing is a roadmap signal.
+  - type: dropdown
+    id: reach
+    attributes:
+      label: Would you reach for KOBEN on a real agent?
+      options: ['Yes', 'Maybe — with changes', 'No']
+    validations:
+      required: true
