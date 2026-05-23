@@ -56,12 +56,12 @@ repo. Let people run it.
 > Code, Cursor, OpenAI Agents, MCP). It's event-driven — one immutable
 > timeline, and guards/trace/replay are just readers of it.
 >
-> Repo: https://github.com/koben-dev/koben — feedback very welcome, it's pre-1.0.
+> Repo: https://github.com/softialabs/koben — feedback very welcome, it's pre-1.0.
 
 ## What feedback to collect
 
 Validation succeeds or fails on these questions — funnel testers to the
-[validation feedback issue template](https://github.com/koben-dev/koben/issues/new/choose):
+[validation feedback issue template](https://github.com/softialabs/koben/issues/new/choose):
 
 1. Did the **problem** land before the solution did?
 2. Was the **first install-to-value** under five minutes?

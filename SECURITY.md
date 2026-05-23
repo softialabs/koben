@@ -12,7 +12,7 @@ KOBEN is pre-1.0. Security fixes land on the latest `0.x` release.
 **Do not open a public issue for a security problem.**
 
 Use GitHub's private advisory flow:
-[**Report a vulnerability**](https://github.com/koben-dev/koben/security/advisories/new).
+[**Report a vulnerability**](https://github.com/softialabs/koben/security/advisories/new).
 
 We aim to acknowledge within 72 hours and to ship a fix or mitigation before
 any public disclosure. Credit is given to reporters who want it.

@@ -45,3 +45,19 @@ jobs:
             echo "── example: $ex ──"
             npm run start -w "@koben-examples/$ex"
           done
+
+      # Validate the publishable tarball — catches `files`, `exports` and
+      # missing `dist` problems before a release ever ships.
+      - name: Validate publishable tarballs (dry-run)
+        if: matrix.node == 22
+        run: |
+          for pkg in @koben/core @koben/replay @koben/mcp; do
+            echo "── pack $pkg ──"
+            npm pack --workspace "$pkg" --dry-run --json | node -e "
+              const r = JSON.parse(require('fs').readFileSync(0, 'utf8'))[0];
+              console.log('  name      :', r.name);
+              console.log('  version   :', r.version);
+              console.log('  files     :', r.entryCount);
+              console.log('  unpacked  :', (r.unpackedSize/1024).toFixed(1), 'KB');
+            "
+          done

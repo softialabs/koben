@@ -9,6 +9,23 @@ npm install
 npm run start -w @koben-examples/openai-agents
 ```
 
+## What you'll see
+
+```
+  web_search → results for "koben"
+  run_code → code executed
+  web_search → results for "koben"
+[koben] execution stopped — accumulated cost 10500 exceeds budget 10000
+
+🛡️  KOBEN stopped the run — accumulated cost 10500 exceeds budget 10000
+
+steps 3 · cost 10500/10000 · status stopped
+```
+
+Three calls × 3 500 cost units = 10 500 — one tick past the budget. KOBEN
+stops the run before the fourth call, instead of letting it quietly burn
+money.
+
 ## The pattern
 
 ```ts

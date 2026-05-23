@@ -1,6 +1,6 @@
 # @koben/replay
 
-Record and replay [KOBEN](https://github.com/koben-dev/koben) execution traces.
+Record and replay [KOBEN](https://github.com/softialabs/koben) execution traces.
 
 ```bash
 npm install @koben/replay
@@ -38,4 +38,4 @@ await player.replay((event) => console.log(event.type, event.name))
 One JSON event per line: append-only, `grep`-able, `diff`-able, streamable.
 The natural shape for an AI agent audit trail — share a run by sharing a file.
 
-MIT licensed. Part of the [KOBEN](https://github.com/koben-dev/koben) monorepo.
+MIT licensed. Part of the [KOBEN](https://github.com/softialabs/koben) monorepo.

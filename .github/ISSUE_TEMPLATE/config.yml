@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question / discussion
-    url: https://github.com/koben-dev/koben/discussions
+    url: https://github.com/softialabs/koben/discussions
     about: Ask how to use KOBEN, share a setup, or propose an idea.

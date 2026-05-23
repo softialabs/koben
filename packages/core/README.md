@@ -56,4 +56,4 @@ koben.enable({
 When a guard trips and `onTrip` is `'stop'`, KOBEN throws a `KobenStopError`.
 Catch it with `isKobenStop(err)` to fail gracefully.
 
-MIT licensed. Part of the [KOBEN](https://github.com/koben-dev/koben) monorepo.
+MIT licensed. Part of the [KOBEN](https://github.com/softialabs/koben) monorepo.

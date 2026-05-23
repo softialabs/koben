@@ -5,9 +5,9 @@
 **A lightweight AI execution protection layer.**
 
 Loop detection · cost guard · emergency stop · execution tracing · replay.
-One line to enable. Zero runtime dependencies.
+One line to enable. Zero runtime dependencies · 17 KB published size.
 
-[![CI](https://github.com/koben-dev/koben/actions/workflows/ci.yml/badge.svg)](https://github.com/koben-dev/koben/actions/workflows/ci.yml)
+[![CI](https://github.com/softialabs/koben/actions/workflows/ci.yml/badge.svg)](https://github.com/softialabs/koben/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@koben/core?color=46e6a0&label=%40koben%2Fcore)](https://www.npmjs.com/package/@koben/core)
 [![dependencies](https://img.shields.io/badge/runtime%20deps-0-46e6a0)](packages/core/package.json)
 [![types](https://img.shields.io/badge/types-TypeScript-56b6ff)](https://www.typescriptlang.org/)
@@ -95,6 +95,11 @@ npm install @koben/core
 
 `@koben/core` has **zero runtime dependencies** and installs in seconds.
 
+> **Runner.** Node 22+ runs the TypeScript snippet below as-is. On Node 20
+> (the supported minimum) install a TS runner once —
+> `npm install -D tsx` then `npx tsx index.ts`. Or save the snippet as
+> `index.mjs` (no type annotations) and run plain `node index.mjs`.
+
 ## Quick start
 
 ```ts
@@ -109,7 +114,7 @@ try {
   while (!done) {
     await koben.guard('agent:step', async () => {
       const out = await model.run(prompt)
-      koben.cost(out.usage.totalTokens)
+      koben.cost(out.usage.totalTokens) // unit is yours — tokens, USD cents, requests…
       return out
     })
   }
@@ -124,6 +129,35 @@ try {
 console.log(koben.report())   // steps, cost, trips, status
 console.log(koben.trace())    // nested execution tree
 ```
+
+## 30-second tour
+
+Enable, guard, trip, report, replay — the whole loop in one snippet.
+
+```ts
+import { koben } from '@koben/core'
+import { Recorder, Player } from '@koben/replay'
+
+const recorder = new Recorder()
+koben.enable({ sink: recorder.sink, maxRepeats: 5 })
+
+try {
+  // a stuck agent — KOBEN catches the repetition and throws
+  for (;;) await koben.guard('retry', () => 'still failing')
+} catch (err) {
+  console.log('halted:', (err as Error).message)
+}
+
+console.log(koben.report())             // { status: 'stopped', steps, cost, trips, … }
+console.log(koben.trace().children)     // the execution span tree
+
+// share the run by sharing a file — append-friendly JSONL
+recorder.save('run.koben.jsonl')
+const player = Player.load('run.koben.jsonl')
+console.log(player.trips())             // the post-mortem view
+```
+
+That is everything KOBEN does. The rest is config and integrations.
 
 ## Packages
 

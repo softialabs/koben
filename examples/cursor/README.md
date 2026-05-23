@@ -9,6 +9,21 @@ npm install
 npm run start -w @koben-examples/cursor
 ```
 
+## What you'll see
+
+```
+⚠️  guard warning #1 — step "agent:iterate" repeated 6× within the last 6 steps
+⚠️  guard warning #2 — step "agent:iterate" repeated 7× within the last 7 steps
+⚠️  guard warning #3 — step "agent:iterate" repeated 8× within the last 8 steps
+🛑 execution halted by the KOBEN kill switch
+
+steps 8 · cost 4900 · status stopped
+warnings observed: 3
+```
+
+KOBEN never threw — *you* did, on the third warning. That is the point of
+warn mode: full visibility, your policy.
+
 ## The pattern
 
 ```ts

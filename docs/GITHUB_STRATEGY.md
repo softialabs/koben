@@ -5,7 +5,7 @@ coding tools rediscover it. GitHub is the hub for all three.
 
 ## Repository
 
-- Single public monorepo: **`koben-dev/koben`**.
+- Single public monorepo: **`softialabs/koben`**.
 - Topics: `ai`, `ai-agents`, `ai-safety`, `mcp`, `claude-code`, `cursor`,
   `openai-agents`, `typescript`, `loop-detection`, `developer-tools`.
 - Description: *A lightweight AI execution protection layer — loop detection,
@@ -31,7 +31,7 @@ understand KOBEN in 15 seconds and copy a snippet in 30.
 ## Starter templates
 
 - A `create-koben` style path later, but for Phase 1: a `examples/starter`
-  folder and a `degit koben-dev/koben/examples/starter` one-liner in the docs.
+  folder and a `degit softialabs/koben/examples/starter` one-liner in the docs.
 - Goal: a starter kit can `npm install @koben/core` and be protected by line 2.
 
 ## CI

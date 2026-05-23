@@ -42,9 +42,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/koben-dev/koben.git",
+    "url": "https://github.com/softialabs/koben.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/koben-dev/koben#readme",
-  "bugs": "https://github.com/koben-dev/koben/issues"
+  "homepage": "https://github.com/softialabs/koben#readme",
+  "bugs": "https://github.com/softialabs/koben/issues"
 }

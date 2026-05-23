@@ -1,7 +1,7 @@
 # @koben/mcp
 
 MCP-compatible execution protection. Guard [Model Context Protocol](https://modelcontextprotocol.io)
-tools with [KOBEN](https://github.com/koben-dev/koben).
+tools with [KOBEN](https://github.com/softialabs/koben).
 
 ```bash
 npm install @koben/mcp
@@ -39,4 +39,4 @@ const controls = kobenControlTools()
 `handler`) without importing the MCP SDK — so it stays lightweight and works
 with any MCP server version.
 
-MIT licensed. Part of the [KOBEN](https://github.com/koben-dev/koben) monorepo.
+MIT licensed. Part of the [KOBEN](https://github.com/softialabs/koben) monorepo.

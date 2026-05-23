@@ -17,7 +17,7 @@ to public spaces when representing the project.
 ## Enforcement
 
 Report unacceptable behavior privately via a
-[GitHub security advisory](https://github.com/koben-dev/koben/security/advisories/new)
+[GitHub security advisory](https://github.com/softialabs/koben/security/advisories/new)
 or by contacting a maintainer. Maintainers may edit, remove, or reject
 contributions and comments that violate this code, and may block repeat
 offenders.

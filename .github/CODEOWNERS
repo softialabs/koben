@@ -1,0 +1,12 @@
+# KOBEN — code owners.
+# Each line maps a pattern to the reviewer(s) who must approve PRs to those
+# paths. Adjust to the real team handles when the project gets contributors.
+
+# Default — every PR touches at least the maintainer.
+*                                @koben-dev
+
+# Release plumbing — extra discipline; never auto-approve.
+/.github/workflows/release.yml   @koben-dev
+/.github/workflows/ci.yml        @koben-dev
+/packages/                       @koben-dev
+/scripts/                        @koben-dev

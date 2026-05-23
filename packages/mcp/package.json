@@ -43,9 +43,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/koben-dev/koben.git",
+    "url": "https://github.com/softialabs/koben.git",
     "directory": "packages/mcp"
   },
-  "homepage": "https://github.com/koben-dev/koben/tree/main/packages/mcp#readme",
-  "bugs": "https://github.com/koben-dev/koben/issues"
+  "homepage": "https://github.com/softialabs/koben/tree/main/packages/mcp#readme",
+  "bugs": "https://github.com/softialabs/koben/issues"
 }

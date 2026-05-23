@@ -15,7 +15,7 @@ KOBEN is small on purpose. The best contributions keep it that way.
 ## Setup
 
 ```bash
-git clone https://github.com/koben-dev/koben.git
+git clone https://github.com/softialabs/koben.git
 cd koben
 npm install
 npm run typecheck && npm test && npm run build
@@ -52,7 +52,7 @@ Examples are the growth engine. To add one:
 ## Adding a guard
 
 Guards live in `@koben/core`. A guard is a pure reader of the event timeline.
-Open a [feature request](https://github.com/koben-dev/koben/issues/new/choose)
+Open a [feature request](https://github.com/softialabs/koben/issues/new/choose)
 first — guards are core surface and we add them deliberately.
 
 ## Commit & PR style
